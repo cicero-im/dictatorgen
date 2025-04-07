@@ -2,6 +2,7 @@ from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 import subprocess 
 import time
+from security import safe_command
 
 class Watcher(FileSystemEventHandler):
     def __init__(self, command):
@@ -9,7 +10,7 @@ class Watcher(FileSystemEventHandler):
 
     def on_any_event(self, event):
         print(f"Change detected: {event.src_path}")
-        subprocess.run(self.command, shell=True)
+        safe_command.run(subprocess.run, self.command, shell=True)
 
 def main():
     path_to_watch = "./dictatorgenai"  # Répertoire à surveiller
